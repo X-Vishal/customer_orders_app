@@ -80,7 +80,7 @@ class CustomerListScreen extends StatelessWidget {
               ),
               child: Obx(() => TextField(
                 decoration: InputDecoration(
-                  hintText: "Search by name, mobile or email...",
+                  hintText: "Search by name or mobile",
                   border: InputBorder.none,
                   prefixIcon: const Icon(Icons.search, color: Colors.blue),
                   suffixIcon: controller.searchText.value.isNotEmpty

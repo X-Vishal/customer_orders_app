@@ -8,8 +8,7 @@ class Customer {
   String mobile;
   String city;
   bool isActive;
-  String email;
-  String address;
+
 
   Customer({
     required this.id,
@@ -17,8 +16,7 @@ class Customer {
     required this.mobile,
     required this.city,
     required this.isActive,
-    required this.address,
-    required this.email,
+
   });
 
   // Helper method to get status color

@@ -6,7 +6,7 @@ import '../models/customer.dart';
 class CustomerDetailScreen extends StatelessWidget {
   final Customer customer;
 
-  CustomerDetailScreen({Key? key, required this.customer}) : super(key: key);
+  CustomerDetailScreen({super.key, required this.customer});
 
   final CustomerController controller = Get.find<CustomerController>();
 
@@ -119,11 +119,7 @@ class CustomerDetailScreen extends StatelessWidget {
             const SizedBox(height: 20),
             _buildInfoRow(Icons.phone, 'Mobile', customer.mobile),
             const Divider(height: 30),
-            _buildInfoRow(Icons.email, 'Email', customer.email),
-            const Divider(height: 30),
             _buildInfoRow(Icons.location_city, 'City', customer.city),
-            const Divider(height: 30),
-            _buildInfoRow(Icons.location_on, 'Address', customer.address),
           ],
         ),
       ),
@@ -259,8 +255,6 @@ class CustomerDetailScreen extends StatelessWidget {
 
     final nameController = TextEditingController(text: currentCustomer.name);
     final mobileController = TextEditingController(text: currentCustomer.mobile);
-    final emailController = TextEditingController(text: currentCustomer.email);
-    final addressController = TextEditingController(text: currentCustomer.address);
     final cityController = TextEditingController(text: currentCustomer.city);
 
     showDialog(
@@ -287,15 +281,7 @@ class CustomerDetailScreen extends StatelessWidget {
                 ),
                 keyboardType: TextInputType.phone,
               ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: emailController,
-                decoration: const InputDecoration(
-                  labelText: 'Email',
-                  prefixIcon: Icon(Icons.email),
-                ),
-                keyboardType: TextInputType.emailAddress,
-              ),
+
               const SizedBox(height: 12),
               TextField(
                 controller: cityController,
@@ -304,15 +290,7 @@ class CustomerDetailScreen extends StatelessWidget {
                   prefixIcon: Icon(Icons.location_city),
                 ),
               ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: addressController,
-                decoration: const InputDecoration(
-                  labelText: 'Address',
-                  prefixIcon: Icon(Icons.home),
-                ),
-                maxLines: 3,
-              ),
+
             ],
           ),
         ),
@@ -324,8 +302,7 @@ class CustomerDetailScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () {
               if (nameController.text.isEmpty ||
-                  mobileController.text.isEmpty ||
-                  emailController.text.isEmpty) {
+                  mobileController.text.isEmpty ) {
                 Get.snackbar(
                   'Validation Error',
                   'Please fill all required fields',
@@ -340,9 +317,7 @@ class CustomerDetailScreen extends StatelessWidget {
                 id: currentCustomer.id,
                 name: nameController.text,
                 mobile: mobileController.text,
-                email: emailController.text,
                 city: cityController.text,
-                address: addressController.text,
                 isActive: currentCustomer.isActive,
               );
 
